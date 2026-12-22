@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelasku RPL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+<link rel="stylesheet" href="./style.css">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#4A0E17">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script src="./config.js" defer></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="login">
+  <form class="login-card" id="loginForm" autocomplete="on" novalidate>
+    <div class="brand brand-lg"><span id="ic-brand"></span><span>KELASKU RPL</span></div>
+    <p class="muted">Masuk untuk mengelola kelas Anda.</p>
+    <label for="lu">Username</label>
+    <input id="lu" name="username" autocomplete="username" autocapitalize="none" required>
+    <label for="lp">Sandi</label>
+    <input id="lp" name="password" type="password" autocomplete="current-password" required>
+    <div id="lerr" class="err" role="alert" hidden></div>
+    <button class="btn primary block" id="lbtn" type="submit">Masuk</button>
+  </form>
+</div>
+
+<!-- APLIKASI -->
+<div id="app" hidden>
+  <aside id="sidebar" class="sidebar" aria-label="Menu utama">
+    <div class="brand"><span id="ic-brand2"></span><span>KELASKU RPL</span></div>
+    <nav id="nav" class="nav"></nav>
+    <div class="quote" id="quote"></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn only-mobile" id="btnMenu" aria-label="Buka menu"></button>
+      <h1 id="pageTitle">Overview</h1>
+      <div class="top-tools">
+        <label class="sr" for="selTahun">Tahun ajaran</label><select id="selTahun" class="sel"></select>
+        <label class="sr" for="selSem">Semester</label><select id="selSem" class="sel"><option>Ganjil</option><option>Genap</option></select>
+        <span id="sync" class="sync" role="status" aria-live="polite"></span>
+        <button class="icon-btn" id="btnRefresh" aria-label="Muat ulang data"></button>
+        <button class="icon-btn" id="btnTheme" aria-label="Ganti mode gelap/terang"></button>
+        <button class="icon-btn" id="btnLogout" aria-label="Keluar"></button>
+      </div>
+    </header>
+    <main id="content" class="content" tabindex="-1"></main>
+    <footer class="foot" id="foot"></footer>
+    <nav id="bnav" class="bnav" aria-label="Navigasi bawah"></nav>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="./app.js" defer></script>
+</body>
+</html>
